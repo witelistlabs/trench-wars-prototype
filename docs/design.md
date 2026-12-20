@@ -2,7 +2,7 @@
 
 A turn-based trading floor game. Players run a firm, hire staff and raid rival firms. Turns are scarce and refill over time.
 
-Everything below marked **Built** exists in the rules module. Everything marked **Planned** is a design note and has no code. All numbers are untested starting values and live in `config/`.
+Everything below marked **Built** exists in the rules module. Everything marked **Planned** is a design note and has no code. All numbers are untested starting values and live in `config/`. Planned items are only built once the core loop is shown to keep players coming back.
 
 ## Core loop
 
@@ -71,9 +71,51 @@ A new firm is shielded for 24 hours or until it first raids. A firm with no staf
 
 The prototype has no real-money purchases, no token and no randomised paid items. All capital is in-game.
 
-## Planned: defensive upgrade
+## Planned: security and intelligence upgrades
 
-One purchasable defence upgrade, so capital has a second use besides recruiting.
+Upgrades should change what a player can do, not just add to a number. Start with four or five, each with a trade-off:
+
+- **Counter-intelligence:** makes a firm harder to scout, with a wider defence range and hidden capital.
+- **Deep scouting:** shows a rival's exact defence and upgrades.
+- **Vault:** cuts the share of capital a raid can take.
+- **Desk expansion:** raises income, but raises the share of capital a raid can take.
+
+Once counter-intelligence exists, scouting stops being free information and gets a limit or a cost.
+
+## Planned: raid types
+
+Raids gain a purpose beyond stealing capital. All types use the same eligibility rules (score band, shield, cooldown).
+
+- **Treasury raid (current):** takes capital.
+- **Intelligence raid:** takes no capital. It reveals a rival's exact numbers and upgrades for a limited time.
+- **Sabotage:** takes no capital. It disables one of the target's upgrades for a short time.
+
+Each type has its own turn cost and its own result in the combat log.
+
+## Planned: weekly market events
+
+One event per week, announced in advance, each changing one number for the week:
+
+- Bull market: income up.
+- Liquidity crisis: loot down.
+- Crypto crash: casualties up.
+- Central bank announcement: scouting costs more or less.
+
+Events are settings in config, so they cost little to add.
+
+## Planned: firm types
+
+After reaching a set level, a firm picks a specialisation. Each has a real weakness, so the choice matters.
+
+| Type | Strength | Weakness |
+|---|---|---|
+| Quant firm | Higher income from research | Weak defence |
+| Hedge fund | Loses less capital in raids | Slower growth |
+| Prop firm | More traders and higher attack | Higher casualties |
+| Intelligence firm | Stronger scouting and counter-intelligence | Weaker raiding |
+| Syndicate | Bonuses for group actions | Needs a fund to use them |
+
+The three bot types are a rough early version of the same idea. Changing type later should cost something.
 
 ## Planned: expansion and territory
 

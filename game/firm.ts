@@ -40,7 +40,7 @@ export function advance(firm: Firm, now: number): Firm {
   for (let i = 0; i < ticks; i++) {
     const income = unitTypes.reduce((n, u) => n + f.staff[u] * config.units[u].income, 0);
     // Income is per generated turn and continues when the turn bank is full.
-    f.capital += Math.floor(income * config.turns.refillAmount * moraleFactor(f.morale));
+    f.capital += Math.floor(Math.round(income * config.turns.refillAmount * moraleFactor(f.morale) * 1e6) / 1e6);
     f.turns = Math.min(config.turns.cap, f.turns + config.turns.refillAmount);
     f.morale = Math.max(0, Math.round((f.morale - config.morale.decayPerTick) * 1000) / 1000);
   }

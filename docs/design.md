@@ -19,16 +19,20 @@ Everything below marked **Built** exists in the rules module. Everything marked 
 - Offline catch-up is capped at 24 hours.
 - Staff income is paid for every turn refilled, and keeps paying while the turn bank is full.
 
+## Starting firm (Built)
+
+A new firm has 1,000 capital, 50 junior analysts and 30 junior traders, which gives it a score of 1,950.
+
 ## Units (Built)
 
 | Unit | Cost | Role |
 |---|---|---|
-| Junior analyst | 100 | 3 capital per turn |
-| Senior analyst | 400 | 14 capital per turn, unlocks scouting |
-| Junior trader | 150 | 5 attack, 5 defence |
-| Risk manager | 300 | 12 defence, reduces trader casualties |
+| Junior analyst | 10 | 0.3 capital per turn |
+| Senior analyst | 40 | 1.4 capital per turn, unlocks scouting |
+| Junior trader | 15 | 5 attack, 5 defence |
+| Risk manager | 30 | 12 defence, reduces trader casualties |
 
-Recruiting costs 1 turn per batch of up to 10.
+Recruiting costs 1 turn per batch of up to 50.
 
 ## Morale (Built)
 
@@ -50,22 +54,22 @@ A scout costs 1 turn and needs a senior analyst. It shows a rival's capital roun
 
 - A raid costs 3 turns and needs at least one trader.
 - The target must be within 30% of the attacker's score, must not be shielded, and must not have been raided by the attacker in the last 30 minutes.
-- Attack is the sum of trader attack, multiplied by a random value from 0.85 to 1.15. The attacker wins if attack is greater than the target's defence.
+- Attack is the sum of trader attack, multiplied by a random value from 0.75 to 1.25. The attacker wins if attack is greater than the target's defence.
 - A win takes 10% of the target's capital, capped at 25% of the attacker's own capital.
-- The losing side loses 10% of its traders. Each risk manager cuts that by 10%, up to 30%. Fractions of a trader carry over between fights.
+- The losing side loses 10% of its traders. Each risk manager cuts that by 1%, up to 30%. Fractions of a trader carry over between fights.
 - The losing side loses 5 morale.
 - Both sides get a combat log.
 
 ## New player protection (Built)
 
-A new firm is shielded for 24 hours or until it first raids. A firm with no staff and little capital can claim a small recovery: one analyst and one trader.
+A new firm is shielded for 24 hours or until it first raids. A firm with no staff and little capital can claim a small recovery: ten analysts and five traders.
 
 ## Bot firms (Built, scheduler not built)
 
-- 60 bot firms are spread across scores from 1,000 to 8,000, in three types. Turtles defend, raiders attack, and farmers hold capital with weak defence.
+- 60 bot firms are spread across scores from 1,000 to 8,000, in three types. Turtles defend, raiders attack, and farmers hold capital with weak defence. Turtles are too weak in attack to beat a new firm.
 - Bots keep their own state between raids and follow the same rules as players.
 - Each player is intended to receive a bot raid every 6 to 12 hours. The function that picks the time exists. The job that runs the raids does not.
-- A scripted tutorial bot loses to any new player.
+- A scripted tutorial bot with 40 analysts and no traders loses to any new player.
 
 ## Money
 

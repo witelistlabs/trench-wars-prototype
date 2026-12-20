@@ -1,5 +1,4 @@
 export type UnitType = "juniorAnalyst" | "seniorAnalyst" | "juniorTrader" | "riskManager";
-
 export type Staff = Record<UnitType, number>;
 
 export interface Firm {
@@ -11,10 +10,11 @@ export interface Firm {
   updatedAt: number;
   shieldUntil: number | null;
   lastRaided: Record<string, number>;
+  /** Fractional casualties carried between lost fights. */
+  traderLossCarry?: number;
 }
 
 export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
-
 export interface ScoutReport {
   capital: number;
   defenceLow: number;
@@ -22,7 +22,6 @@ export interface ScoutReport {
   score: number;
   shielded: boolean;
 }
-
 export interface RaidLog {
   won: boolean;
   attackPower: number;
